@@ -1,0 +1,24 @@
+{
+  "Release": "v2026.11.28.01",
+  "Mode": "DockColors",
+  "Game": "game/game_scarlett_master.exe",
+  "Nickname": "nandomneto",
+  "Console": "Series X",
+  "Output": "2560x1440",
+  "Scene": "1706x960",
+  "Window": "Borderless fullscreen on the primary monitor",
+  "DLSS": "Quality",
+  "FrameGen": 6,
+  "GuardHotMs": 50,
+  "Ambient": 0.8,
+  "WaterLight": "Enabled by default in v2026.11.28.01",
+  "TextureStageMs": 16,
+  "SourceTrial": "nov28-waterfront-corrected",
+  "Input": {
+    "MouseCapture": true,
+    "MouseWarp": true,
+    "MouseLook": "Scoped virtual Xbox 360 right stick",
+    "MouseButtons": "Left maps to RT and right maps to LT",
+    "NativeMouseOnlyOption": "-NativeMouseOnly"
+  }
+}

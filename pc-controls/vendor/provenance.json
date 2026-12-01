@@ -1,0 +1,31 @@
+{
+  "package": "Nefarius.ViGEm.Client",
+  "version": "1.21.256",
+  "url": "https://api.nuget.org/v3-flatcontainer/nefarius.vigem.client/1.21.256/nefarius.vigem.client.1.21.256.nupkg",
+  "catalog": "https://api.nuget.org/v3/catalog0/data/2023.02.05.02.02.24/nefarius.vigem.client.1.21.256.json",
+  "packageBytes": 198914,
+  "verifiedPackageSHA512Base64": "iYJF1h8jsLGkHwHYLK5awxWBgfSRhHSsmvXZ3pUtzmnLE3aaizuq7AFf1GdHj1ysvQAZT7j0R0QFNN4Wg2T3fg==",
+  "repositoryCMSSignature": "cryptographic signature valid; archive SHA-512 independently matched NuGet catalog",
+  "repositorySigner": "CN=NuGet.org Repository by Microsoft, O=NuGet.org Repository by Microsoft, L=Redmond, S=Washington, C=US",
+  "assembly": "lib/netstandard2.0/Nefarius.ViGEm.Client.dll",
+  "embeddedResource": "costura64.vigemclient.dll",
+  "verifiedMachine": "Amd64",
+  "nativeVersion": "1.21.233.0",
+  "nativeBytes": 141312,
+  "nativeSHA256": "00303F99E1968D523FBD08A7C691D60D145B7335059EC593947841D124C10875",
+  "authenticode": "NotSigned",
+  "requiredExports": [
+    "vigem_alloc",
+    "vigem_free",
+    "vigem_connect",
+    "vigem_disconnect",
+    "vigem_target_x360_alloc",
+    "vigem_target_add",
+    "vigem_target_remove",
+    "vigem_target_free",
+    "vigem_target_x360_update"
+  ],
+  "exportCount": 28,
+  "licenseSource": "https://raw.githubusercontent.com/nefarius/ViGEmClient/b66d02d57e32cc8595369c53418b843e958649b4/LICENSE",
+  "licenseGitBlob": "5353eb24eabe3e3d24de10d09f0e36127cc6a7af"
+}
