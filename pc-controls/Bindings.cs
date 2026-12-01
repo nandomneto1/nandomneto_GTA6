@@ -59,7 +59,7 @@ namespace VictoryInput
         static int ActionIndex(string action)
         {
             int index = Find(Actions, action);
-            if (index < 0) throw new FormatException("Ação desconhecida: " + action);
+            if (index < 0) throw new FormatException("Unknown action: " + action);
             return index;
         }
 
@@ -70,16 +70,16 @@ namespace VictoryInput
         {
             int index = ActionIndex(action);
             int key = Find(Tokens, token);
-            if (key < 0) throw new FormatException("Tecla ou botão desconhecido: " + token);
+            if (key < 0) throw new FormatException("Unknown key or button: " + token);
             int other = Find(bindings, Tokens[key]);
             if (keyCodes[Tokens[key]] != 0 && other >= 0 && index != other)
-                throw new FormatException("A tecla " + Tokens[key] + " já está atribuída a " + Actions[other] + ".");
+                throw new FormatException("The key " + Tokens[key] + " is already assigned to " + Actions[other] + ".");
             bindings[index] = Tokens[key];
         }
 
         public static BindingProfile Parse(string text)
         {
-            if (text == null || text.Length > 16384) throw new FormatException("Tamanho de configuração inválido.");
+            if (text == null || text.Length > 16384) throw new FormatException("Invalid configuration size.");
             var profile = new BindingProfile();
             bool section = false;
             using (var reader = new StringReader(text.TrimStart('\uFEFF')))
@@ -95,14 +95,14 @@ namespace VictoryInput
                         continue;
                     }
                     int equal = line.IndexOf('=');
-                    if (!section || equal < 1) throw new FormatException("Linha inválida em bindings.ini: " + line);
+                    if (!section || equal < 1) throw new FormatException("Invalid line in bindings.ini: " + line);
                     string action = line.Substring(0, equal).Trim();
-                    if (profile.Get(action) != null) throw new FormatException("Ação repetida: " + action);
+                    if (profile.Get(action) != null) throw new FormatException("Duplicate action: " + action);
                     profile.Set(action, line.Substring(equal + 1).Trim());
                 }
             }
             for (int i = 0; i < Actions.Length; i++)
-                if (profile.bindings[i] == null) throw new FormatException("Falta a ação " + Actions[i] + ".");
+                if (profile.bindings[i] == null) throw new FormatException("Missing action " + Actions[i] + ".");
             return profile;
         }
 

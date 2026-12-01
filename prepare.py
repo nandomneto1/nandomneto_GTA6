@@ -1,11 +1,11 @@
 from pathlib import Path
 import gzip, hashlib, os, shutil, struct, tempfile, sys
 root = Path(__file__).resolve().parent
-src = Path(sys.argv[1] if len(sys.argv)>1 else input("Pasta do jogo original: ").strip().strip('"')).resolve()
+src = Path(sys.argv[1] if len(sys.argv)>1 else input("Original game folder: ").strip().strip('"')).resolve()
 if not (src / "game_scarlett_master.exe").is_file() or src in (root, *root.parents):
-    sys.exit("Selecione a pasta original do jogo, separada do pacote.")
+    sys.exit("Select the original game folder, separate from the package.")
 target = root / "game"
-if target.exists(): sys.exit("A pasta game já existe.")
+if target.exists(): sys.exit("The game directory already exists.")
 tmp = Path(tempfile.mkdtemp(dir=root, prefix="game-pending-"))
 try:
     for folder, dirs, files in os.walk(src):
@@ -25,18 +25,18 @@ try:
                         flag=d.read(1)
                         if flag==b"1":
                             mask=d.read(len(block))
-                            if len(mask)!=len(block): raise ValueError("Patch incompleto")
+                            if len(mask)!=len(block): raise ValueError("Incomplete patch")
                             block=bytes(x^y for x,y in zip(block,mask))
-                        elif flag!=b"0": raise ValueError("Patch inválido")
+                        elif flag!=b"0": raise ValueError("Invalid patch")
                         k.update(block)
                         new.write(block)
-                    if h.digest()!=a or k.digest()!=b or d.read(1): raise ValueError("Versão incompatível: "+name)
+                    if h.digest()!=a or k.digest()!=b or d.read(1): raise ValueError("Incompatible version: "+name)
             else:
                 try: os.link(f,out)
                 except OSError: shutil.copyfile(f,out)
     for required in ("data.rpf","data/ttdb/ui/platform.ttpf"):
-        if not (tmp/required).is_file(): raise ValueError("Arquivo ausente: "+required)
+        if not (tmp/required).is_file(): raise ValueError("Missing file: "+required)
     tmp.rename(target)
 finally:
     if tmp.exists(): shutil.rmtree(tmp)
-print("Preparado. Abra nandomneto.cmd.")
+print("Setup complete. Open nandomneto.cmd.")

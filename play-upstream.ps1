@@ -20,7 +20,7 @@ $mouseScript = Join-Path $root 'pc-controls/Start-GameMouse.ps1'
 $clientLibrary = Join-Path $root 'pc-controls/vendor/ViGEmClient.dll'
 $clientSha256 = '00303F99E1968D523FBD08A7C691D60D145B7335059EC593947841D124C10875'
 if (!$NativeMouseOnly) {
-    foreach ($file in @('Start-GameMouse.ps1','MouseCamera.cs','GameMouseWindow.cs','Bindings.cs','BindingInput.cs','BindingHooks.cs','bindings.ini','Editar atalhos no Bloco de Notas.cmd','VirtualGamepad.cs','vendor/ViGEmClient.dll')) {
+    foreach ($file in @('Start-GameMouse.ps1','MouseCamera.cs','GameMouseWindow.cs','Bindings.cs','BindingInput.cs','BindingHooks.cs','bindings.ini','Edit bindings in Notepad.cmd','VirtualGamepad.cs','vendor/ViGEmClient.dll')) {
         if (!(Test-Path -LiteralPath (Join-Path (Split-Path $mouseScript) $file) -PathType Leaf)) {
             throw "Missing mouse helper file: $file"
         }
